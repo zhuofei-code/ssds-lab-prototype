@@ -52,3 +52,34 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #070A22; }
   box-shadow: inset 0 0 0 2px rgba(13, 18, 50, .9), 0 0 0 1px rgba(6, 8, 26, .75), 4px 4px 0 1px rgba(6, 8, 26, .55), 0 8px 30px rgba(6, 8, 26, .6); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .toast a { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-red); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; margin-left: 6px; }
+
+/* turning the city (12-17 evening): drag the picture, or the dial bottom left; the frames are drawn on #cityCanvas over the
+   background picture, which is shown again whenever the city rests on the frame it holds */
+.proto .stage { cursor: grab; -webkit-user-select: none; user-select: none; touch-action: none; }
+.proto .stage.grabbing, .proto .stage.grabbing * { cursor: grabbing !important; }
+.proto .stage.lifted, .proto .card, .proto .toast { cursor: default; }
+.proto .turning .sign { transition: opacity .35s ease; }
+#cityCanvas { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; opacity: 0; pointer-events: none; }
+#cityCanvas.on { opacity: 1; }
+
+/* the dial: the lever's box and red knob, lying on its side (left end = seen from the right, right end = seen from the left) */
+.proto .turn { position: absolute; left: 48px; bottom: 44px; display: flex; align-items: center; gap: 18px; z-index: 3; cursor: default;
+  transition: opacity .35s ease; }
+.proto .turn::before { content: ''; position: absolute; left: -48px; bottom: -44px; width: 520px; height: 230px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 500px 220px at 0% 100%, rgba(var(--p-calm), .92) 0%, rgba(var(--p-calm), .76) 42%, rgba(var(--p-calm), 0) 100%); }
+.proto .stage.lifted .turn { opacity: 0; pointer-events: none; }
+.proto .turn .track { position: relative; width: 150px; height: 46px; cursor: pointer; touch-action: none;
+  background: var(--p-grain), var(--p-wash); border: 1px solid var(--p-key);
+  box-shadow: inset 0 0 0 3px rgba(13, 18, 50, .9), inset 0 0 0 4px rgba(255, 231, 190, .12), 0 0 0 1px rgba(6, 8, 26, .75), 4px 4px 0 1px rgba(6, 8, 26, .5); }
+.proto .turn .slot { position: absolute; left: 14px; right: 14px; top: 19px; height: 8px; border-radius: 4px; background: #060920;
+  box-shadow: inset 0 0 0 1px rgba(255, 181, 74, .42); }
+.proto .turn .rail { position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; }
+.proto .turn .tick { position: absolute; top: 12px; width: 2px; height: 22px; margin-left: -1px; background: rgba(255, 231, 190, .5); }
+.proto .turn .knob { position: absolute; top: 11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #FFF1DA 0 13%, #FF7A55 14% 34%, var(--p-red) 35% 68%, #A81C0E 69% 100%);
+  box-shadow: 0 0 14px rgba(255, 58, 36, .7); }
+.proto .turn .track:hover .knob, .proto .turning .turn .knob { box-shadow: 0 0 22px rgba(255, 58, 36, .95); }
+.proto .turn .track:focus { outline: none; }
+.proto .turn .track:focus-visible { outline: 2px solid #FFF1DA; outline-offset: 3px; }
+.proto .turn .txt b { display: block; font-weight: 500; font-size: 17px; color: var(--p-ink); text-shadow: var(--p-halo); }
+.proto .turn .txt span { display: block; margin-top: 4px; font-size: 14px; color: var(--p-ink2); text-shadow: var(--p-halo); }
