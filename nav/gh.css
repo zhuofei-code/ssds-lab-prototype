@@ -1,0 +1,229 @@
+/* SSDS Lab pages below the painted header: white body that follows GitHub's light theme and Primer component sizes
+   (colours and sizes read from github.com's live CSS on 2026-12-17). He asked: "浅色，不要米黄，直接白色，参考GitHub",
+   then "按钮等细节部分也按照github来".  The painted header and top bar come from nav.css and stay as they are.
+   Icons: GitHub Octicons (MIT licence, (c) GitHub, Inc.), see octicons.json. */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --fg: #1f2328; --fg2: #59636e; --line: #d1d9e0; --muted-bg: #f6f8fa; --link: #0969da;
+  --green: #1f883d; --green-fg: #1a7f37; --done: #8250df; --counter: #818b981f; --accent-bg: #ddf4ff; --tab-line: #fd8c73;
+}
+body.gh { background: #fff; }
+.ghm, .ghf { font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--fg); }
+.ghm { width: 1440px; padding: 8px 44px 8px; }
+.ghm a { text-decoration: none; }
+.oct { width: 16px; height: 16px; fill: currentColor; flex: none; display: inline-block; vertical-align: text-bottom; }
+.muted { color: var(--fg2); }
+
+/* UnderlineNav */
+.unav { display: flex; align-items: center; gap: 8px; height: 48px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.unav .it { position: relative; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px; color: var(--fg); }
+.unav .it .oct { color: var(--fg2); }
+.unav .it.on { font-weight: 600; }
+.unav .it.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 6px; background: var(--tab-line); }
+.unav .end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.Counter { display: inline-block; min-width: 20px; padding: 0 6px; font-size: 12px; font-weight: 500; line-height: 18px; text-align: center; border-radius: 2em; background: var(--counter); color: var(--fg); }
+
+/* buttons (reset the city-style .btn from nav.css first) */
+.ghm .btn { font-family: var(--font); text-transform: none; letter-spacing: 0; margin: 0; text-decoration: none; }
+.ghm .btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap;
+  border-radius: 6px; color: #25292e; background: var(--muted-bg); border: 1px solid var(--line); box-shadow: 0 1px 0 0 #1f23280a; }
+.ghm .btn .oct { color: var(--fg2); }
+.ghm .btn.primary { color: #fff; background: var(--green); border-color: #1f232826; box-shadow: 0 1px 1px 0 #1f23280a, 0 1px 2px 0 #1f232808; }
+.ghm .btn.primary .oct { color: #fff; }
+.ghm .btn.invisible { background: none; border-color: transparent; box-shadow: none; color: var(--fg2); padding: 0 8px; gap: 4px; }
+.ghm .btn.invisible .oct { color: var(--fg2); }
+
+/* inputs */
+.input { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--fg2);
+  box-shadow: inset 0 1px 0 0 #1f23280a; }
+
+/* labels */
+.Label { display: inline-block; padding: 0 7px; font-size: 12px; font-weight: 500; line-height: 18px; white-space: nowrap; border: 1px solid var(--line); border-radius: 2em; color: var(--fg2); vertical-align: 2px; }
+.Label.success { color: var(--green-fg); border-color: var(--green-fg); }
+.topic { display: inline-block; padding: 0 10px; font-size: 12px; font-weight: 500; line-height: 22px; border-radius: 2em; background: var(--accent-bg); color: var(--link); }
+.State { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; font-size: 14px; font-weight: 500; line-height: 20px; border-radius: 2em; color: #fff; background: var(--green); }
+.State .oct { color: #fff; }
+
+/* Box */
+.Box { border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.Box-header { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: var(--muted-bg); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.Box-header .end { margin-left: auto; display: flex; gap: 4px; }
+.Box-row { padding: 12px 16px; border-top: 1px solid var(--line); }
+.Box-header + .Box-row { border-top: 0; }
+
+/* headings */
+h2.sh { font-size: 20px; font-weight: 600; line-height: 1.25; margin: 32px 0 4px; }
+p.sd { color: var(--fg2); margin-bottom: 16px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--fg2); font-size: 12px; }
+.meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+/* featured item: image + text in one Box */
+.feat2 { display: grid; grid-template-columns: 560px 1fr; overflow: hidden; }
+.feat2.rev { grid-template-columns: 1fr 560px; }
+.feat2 .img { min-height: 316px; background-size: cover; }
+.feat2 .bd { padding: 24px; }
+.feat2 .top { display: flex; align-items: center; gap: 8px; }
+.feat2 h3 { font-size: 24px; font-weight: 600; line-height: 1.25; margin: 14px 0 8px; }
+.feat2 .meta { font-size: 14px; }
+.feat2 p { margin: 12px 0; font-size: 16px; max-width: 640px; }
+.topics { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 18px; }
+.acts { display: flex; gap: 8px; }
+
+/* pinned-style cards */
+.pins { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pin { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.pin .ph { display: flex; align-items: center; gap: 8px; }
+.pin .ph .oct { color: var(--fg2); }
+.pin .ph a { font-size: 16px; font-weight: 600; color: var(--link); }
+.pin p { color: var(--fg2); }
+
+/* issue-list rows */
+.ir { display: grid; grid-template-columns: 16px 1fr auto; gap: 0 10px; align-items: start; }
+.ir > .oct { margin-top: 3px; color: var(--fg2); }
+.ir > .oct.done { color: var(--done); }
+.ir .t { font-size: 16px; font-weight: 600; color: var(--fg); margin-right: 4px; }
+.ir .m { font-size: 12px; color: var(--fg2); margin-top: 2px; }
+.ir .r { display: flex; gap: 16px; font-size: 12px; padding-top: 3px; }
+.ir .r a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg2); }
+.Box-header .st { display: flex; align-items: center; gap: 6px; color: var(--fg2); }
+.Box-header .st.on { color: var(--fg); font-weight: 600; }
+
+/* repo-list style rows (blogs) */
+.rlist { border-top: 1px solid var(--line); }
+.rrow { display: grid; grid-template-columns: 1fr 220px; gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.rrow h3 { font-size: 20px; font-weight: 600; line-height: 1.25; }
+.rrow h3 a { color: var(--link); margin-right: 6px; }
+.rrow p { color: var(--fg2); margin: 8px 0; max-width: 760px; }
+.rrow .thumb2 { width: 220px; height: 124px; border: 1px solid var(--line); border-radius: 6px; background-color: #0A0D28; }
+
+/* index toolbar */
+.tools2 { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+.tools2 .input { flex: 1; }
+
+/* footer */
+.ghf { margin-top: 48px; border-top: 1px solid var(--line); padding: 32px 44px 44px; display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--fg2); }
+.ghf .mk { font-family: "DIN Condensed", sans-serif; font-size: 22px; line-height: 1; color: var(--fg2); padding-top: 3px; }
+.ghf nav { margin-left: auto; display: flex; gap: 16px; }
+.ghf nav a { color: var(--fg2); text-decoration: none; }
+
+/* ---- section pages added 12-17: Data, People, Machine room ---- */
+/* two columns like a GitHub repo or profile: main + 296px sidebar */
+.split { display: grid; grid-template-columns: 1fr 296px; gap: 40px; align-items: start; }
+.side .sec { border-top: 1px solid var(--line); padding: 16px 0; }
+.side .sec:first-child { border-top: 0; padding-top: 0; }
+.side h2 { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.side p.about { font-size: 16px; line-height: 24px; margin-bottom: 12px; }
+.side .li { display: flex; align-items: center; gap: 8px; color: var(--fg2); margin-top: 8px; }
+.side .li b { color: var(--fg); font-weight: 600; }
+.side .lk { display: flex; align-items: center; gap: 8px; color: var(--link); font-weight: 600; margin-bottom: 4px; }
+
+/* avatars (identicons drawn from the name, like GitHub's default avatar) */
+.av { display: inline-block; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px #1f232826; flex: none; vertical-align: middle; }
+.av svg { display: block; width: 100%; height: 100%; }
+.agrid { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* small buttons (28px) with a counter, e.g. Watch / Fork / Star */
+.ghm .btn.sm { height: 28px; padding: 0 8px; font-size: 12px; gap: 6px; }
+.ghm .btn.sm .Counter { background: var(--counter); }
+
+/* repo title row */
+.repohd { display: flex; align-items: center; gap: 8px; padding: 0 0 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.repohd .nm { font-size: 20px; font-weight: 600; color: var(--fg); }
+.repohd .own { font-size: 20px; color: var(--fg2); font-weight: 400; }
+.repohd .Label { border-color: #d1d9e0b3; padding: 0 6px; vertical-align: 0; }
+.repohd .end { margin-left: auto; display: flex; gap: 8px; }
+
+/* file toolbar and file table */
+.ftools { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ftools .cnt { display: inline-flex; align-items: center; gap: 6px; color: var(--fg2); padding: 0 8px; }
+.ftools .cnt b { color: var(--fg); font-weight: 600; }
+.ftools .input { margin-left: auto; width: 230px; }
+.fhead { display: flex; align-items: center; gap: 8px; padding: 14px 16px; background: var(--muted-bg); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.fhead b { font-weight: 600; }
+.fhead .msg { color: var(--fg2); }
+.fhead .end { margin-left: auto; display: flex; align-items: center; gap: 16px; color: var(--fg2); font-size: 12px; }
+.fhead .end b { color: var(--fg); }
+.frow { display: grid; grid-template-columns: 16px 210px 1fr auto; gap: 0 10px; align-items: center; height: 40px; padding: 0 16px; border-top: 1px solid var(--line); }
+.fhead + .frow { border-top: 0; }
+.frow .dir { color: #54aeff; }
+.frow .fl { color: var(--fg2); }
+.frow .msg { color: var(--fg2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frow .tm { color: var(--fg2); text-align: right; }
+
+/* README, rendered like GitHub markdown */
+.readme { margin-top: 24px; }
+.readme .Box-header { padding: 0 16px; gap: 4px; }
+.readme .Box-header .tb { position: relative; display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 8px; color: var(--fg2); }
+.readme .Box-header .tb.on { color: var(--fg); font-weight: 600; }
+.readme .Box-header .tb.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 6px; background: var(--tab-line); }
+.md { padding: 32px; font-size: 16px; line-height: 1.5; }
+.md h1 { font-size: 32px; font-weight: 600; line-height: 1.25; padding-bottom: .3em; border-bottom: 1px solid #d1d9e0b3; margin-bottom: 16px; }
+.md h2 { font-size: 24px; font-weight: 600; line-height: 1.25; padding-bottom: .3em; border-bottom: 1px solid #d1d9e0b3; margin: 24px 0 16px; }
+.md p { margin-bottom: 16px; }
+.md ol { padding-left: 2em; margin-bottom: 16px; }
+.md li + li { margin-top: 4px; }
+.md code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; font-size: 85%; padding: .2em .4em; border-radius: 6px; background: #818b981f; }
+.md pre { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace; font-size: 85%; line-height: 1.45; padding: 16px; border-radius: 6px; background: var(--muted-bg); margin-bottom: 16px; }
+.md table { border-collapse: collapse; margin-bottom: 16px; width: 100%; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 13px; text-align: left; vertical-align: top; }
+.md th { font-weight: 600; }
+.md tr:nth-child(2n) td { background: var(--muted-bg); }
+.md th:nth-child(3), .md td:nth-child(3), .md td:first-child { white-space: nowrap; }
+.made { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px; }
+.made b { display: block; font-weight: 600; margin-bottom: 8px; }
+
+/* language bar: GitHub's thin segmented bar, 8px, with a legend */
+.lbar { display: flex; gap: 2px; height: 8px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+.lbar i { display: block; height: 8px; }
+.lleg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--fg2); }
+.lleg span { display: inline-flex; align-items: center; gap: 6px; }
+.lleg b { color: var(--fg); font-weight: 600; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.note { font-size: 12px; color: var(--fg2); margin-top: 8px; }
+
+/* charts (Data page): chart Box with a header and a source line */
+.featc { display: grid; grid-template-columns: 1fr 420px; gap: 32px; align-items: start; }
+.chartbox .cb { padding: 16px 16px 8px; }
+.chartbox .Box-header { justify-content: space-between; font-weight: 600; }
+.chartbox .src { padding: 8px 16px 12px; font-size: 12px; color: var(--fg2); border-top: 1px solid var(--line); }
+.featc .txt .top { display: flex; align-items: center; gap: 8px; }
+.featc .txt h3 { font-size: 24px; font-weight: 600; line-height: 1.25; margin: 14px 0 8px; }
+.featc .txt p { margin: 12px 0; font-size: 16px; }
+.gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.gcard { overflow: hidden; }
+.gcard .th { height: 150px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.gcard .th svg { display: block; width: 100%; height: 100%; }
+.gcard .bd { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.gcard .bd a { font-size: 16px; font-weight: 600; color: var(--link); }
+.gcard .bd p { color: var(--fg2); }
+.arow { display: grid; grid-template-columns: 16px 1fr 90px 110px auto; gap: 0 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); }
+.Box-header + .arow { border-top: 0; }
+.arow .oct { color: var(--fg2); }
+.arow .nm { font-weight: 600; color: var(--link); margin-right: 6px; }
+.arow .d { display: block; color: var(--fg2); font-size: 12px; margin-top: 2px; }
+.arow .sz, .arow .dt { color: var(--fg2); font-size: 12px; text-align: right; }
+
+/* contribution graph (People page) */
+.calh { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 8px; }
+.cal { padding: 16px 16px 12px; }
+.cal svg { display: block; }
+.calf { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--fg2); }
+.calf .lg { display: flex; align-items: center; gap: 3px; }
+.calf .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px #1f23280d; }
+.calf .lg span { margin: 0 4px; }
+
+/* people list (like GitHub's follower list) */
+.prow { display: grid; grid-template-columns: 48px 1fr auto; gap: 0 16px; align-items: start; padding: 16px; border-top: 1px solid var(--line); }
+.Box-header + .prow { border-top: 0; }
+.prow .nm { font-size: 16px; font-weight: 600; color: var(--fg); }
+.prow .hd { color: var(--fg2); margin-left: 4px; }
+.prow p { color: var(--fg2); margin: 2px 0 6px; }
+.prow .btn { margin-top: 4px; }
+.Box-footer { padding: 12px 16px; border-top: 1px solid var(--line); text-align: center; }
+.Box-footer a { color: var(--link); font-weight: 500; }
+.srow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.srow b { font-weight: 600; }
+.srow .r { color: var(--fg2); font-size: 12px; margin-left: auto; }
+.joinbox { padding: 16px; margin-top: 16px; }
+.joinbox h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.joinbox p { color: var(--fg2); margin-bottom: 12px; }
