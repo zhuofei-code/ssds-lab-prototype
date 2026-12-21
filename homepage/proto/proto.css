@@ -1,0 +1,85 @@
+/* Clickable homepage prototype (12-17). Loads after ../ui/cyber.css (the approved painted-city look) and only adds
+   what a working page needs: the 1440 x 900 stage scaled to fit the window, clickable plates, the camera push,
+   lifting the block, and a small notice for links that are not built yet. */
+html, body { width: 100%; height: 100%; overflow: hidden; background: #070A22; }
+.viewport { position: fixed; inset: 0; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; overflow: hidden; background: #0B1030; }
+.bg { position: absolute; inset: 0; background-size: 1440px 900px; background-repeat: no-repeat; transform-origin: 50% 50%; will-change: transform, opacity; }
+.bg.under { opacity: 0; }
+
+/* plates are buttons here */
+.proto .sign { pointer-events: auto; cursor: pointer; transition: opacity .35s ease, left 1s cubic-bezier(.65, 0, .35, 1), top 1s cubic-bezier(.65, 0, .35, 1); }
+.proto .sign:focus { outline: none; }
+.proto .sign:focus-visible .plate { outline: 2px solid #FFF1DA; outline-offset: 3px; }
+.proto .sign .plate { transition: transform .15s ease; }
+.proto .sign:hover .plate, .proto .sign.on .plate { transform: translateY(-2px); }
+.proto .sign.gone { opacity: 0; pointer-events: none; }
+
+/* the card opens on hover and can be clicked */
+.proto .card { z-index: 2; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
+.proto .card.show { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .18s ease; }
+.proto .card .acts a { cursor: pointer; }
+.proto .leader { opacity: 0; transition: opacity .15s ease; pointer-events: none; }
+.proto .leader.show { opacity: 1; }
+
+/* the painted "?" sign is a hidden button */
+.spot { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 10px; z-index: 2;
+  transition: box-shadow .2s ease; }
+.spot:hover, .spot.on, .spot:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(255, 58, 36, .85), 0 0 22px rgba(255, 58, 36, .55); }
+.spot.gone { display: none; }
+
+/* lever */
+.proto .lever { cursor: pointer; z-index: 3; }
+.proto .lever .arm, .proto .lever .knob { transition: top .55s cubic-bezier(.65, 0, .35, 1); }
+.proto .lever:hover .knob { box-shadow: 0 0 22px rgba(255, 58, 36, .95); }
+.proto .lever:focus { outline: none; }
+.proto .lever:focus-visible .box { outline: 2px solid #FFF1DA; outline-offset: 3px; }
+
+/* links top right */
+.proto .links a { cursor: pointer; }
+.proto .links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--p-red); }
+
+/* leaving: everything but the city fades while the camera pushes in */
+.ui-fade { transition: opacity .22s ease; }
+.leaving .ui-fade, .leaving .sign, .leaving .card, .leaving .leader, .leaving .spot { opacity: 0 !important; pointer-events: none; }
+.arriving .ui-fade, .arriving .sign { opacity: 0; }
+.fade { position: absolute; inset: 0; background: #070A22; opacity: 0; pointer-events: none; z-index: 20; }
+
+/* notice for links that are not built yet: a printed board like the plates */
+.toast { position: absolute; left: 50%; bottom: 40px; transform: translate(-50%, 12px); z-index: 30; max-width: 560px; padding: 12px 18px 12px 16px;
+  font-size: 15px; line-height: 1.4; color: var(--p-ink); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+  background: var(--p-grain), var(--p-wash); border: 1px solid var(--p-key); border-left: 4px solid var(--p-red);
+  box-shadow: inset 0 0 0 2px rgba(13, 18, 50, .9), 0 0 0 1px rgba(6, 8, 26, .75), 4px 4px 0 1px rgba(6, 8, 26, .55), 0 8px 30px rgba(6, 8, 26, .6); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: var(--p-ink); text-decoration: underline; text-decoration-color: var(--p-red); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; margin-left: 6px; }
+
+/* turning the city (12-17 evening): drag the picture, or the dial bottom left; the frames are drawn on #cityCanvas over the
+   background picture, which is shown again whenever the city rests on the frame it holds */
+.proto .stage { cursor: grab; -webkit-user-select: none; user-select: none; touch-action: none; }
+.proto .stage.grabbing, .proto .stage.grabbing * { cursor: grabbing !important; }
+.proto .stage.lifted, .proto .card, .proto .toast { cursor: default; }
+.proto .turning .sign { transition: opacity .35s ease; }
+#cityCanvas { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; opacity: 0; pointer-events: none; }
+#cityCanvas.on { opacity: 1; }
+
+/* the dial: the lever's box and red knob, lying on its side (left end = seen from the right, right end = seen from the left) */
+.proto .turn { position: absolute; left: 48px; bottom: 44px; display: flex; align-items: center; gap: 18px; z-index: 3; cursor: default;
+  transition: opacity .35s ease; }
+.proto .turn::before { content: ''; position: absolute; left: -48px; bottom: -44px; width: 520px; height: 230px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 500px 220px at 0% 100%, rgba(var(--p-calm), .92) 0%, rgba(var(--p-calm), .76) 42%, rgba(var(--p-calm), 0) 100%); }
+.proto .stage.lifted .turn { opacity: 0; pointer-events: none; }
+.proto .turn .track { position: relative; width: 150px; height: 46px; cursor: pointer; touch-action: none;
+  background: var(--p-grain), var(--p-wash); border: 1px solid var(--p-key);
+  box-shadow: inset 0 0 0 3px rgba(13, 18, 50, .9), inset 0 0 0 4px rgba(255, 231, 190, .12), 0 0 0 1px rgba(6, 8, 26, .75), 4px 4px 0 1px rgba(6, 8, 26, .5); }
+.proto .turn .slot { position: absolute; left: 14px; right: 14px; top: 19px; height: 8px; border-radius: 4px; background: #060920;
+  box-shadow: inset 0 0 0 1px rgba(255, 181, 74, .42); }
+.proto .turn .rail { position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; }
+.proto .turn .tick { position: absolute; top: 12px; width: 2px; height: 22px; margin-left: -1px; background: rgba(255, 231, 190, .5); }
+.proto .turn .knob { position: absolute; top: 11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #FFF1DA 0 13%, #FF7A55 14% 34%, var(--p-red) 35% 68%, #A81C0E 69% 100%);
+  box-shadow: 0 0 14px rgba(255, 58, 36, .7); }
+.proto .turn .track:hover .knob, .proto .turning .turn .knob { box-shadow: 0 0 22px rgba(255, 58, 36, .95); }
+.proto .turn .track:focus { outline: none; }
+.proto .turn .track:focus-visible { outline: 2px solid #FFF1DA; outline-offset: 3px; }
+.proto .turn .txt b { display: block; font-weight: 500; font-size: 17px; color: var(--p-ink); text-shadow: var(--p-halo); }
+.proto .turn .txt span { display: block; margin-top: 4px; font-size: 14px; color: var(--p-ink2); text-shadow: var(--p-halo); }

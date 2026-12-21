@@ -1,0 +1,36 @@
+/* Section pages in the clickable prototype: the fade used for page changes, and a GitHub-style toast
+   (white, thin border, blue icon block, bottom left) for links that are not built yet. */
+.pfade { position: fixed; inset: 0; background: #070A22; opacity: 0; pointer-events: none; z-index: 100; }
+.gtoast { position: fixed; left: 24px; bottom: 24px; z-index: 101; display: flex; align-items: stretch; max-width: 480px; overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #1f2328;
+  background: #fff; border: 1px solid #d1d9e0; border-radius: 6px; box-shadow: 0 8px 24px rgba(140, 149, 159, .2), 0 1px 3px rgba(31, 35, 40, .12);
+  opacity: 0; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.gtoast.show { opacity: 1; transform: none; pointer-events: auto; }
+.gtoast .ic { display: flex; align-items: center; padding: 0 12px; background: #0969da; color: #fff; }
+.gtoast .ic svg { width: 16px; height: 16px; fill: currentColor; }
+.gtoast .tx { padding: 12px 16px; }
+.gtoast a { color: #0969da; font-weight: 500; margin-left: 8px; cursor: pointer; text-decoration: none; }
+.gtoast a:hover { text-decoration: underline; }
+/* hover states, as on GitHub */
+.clickrow:hover { background: #f6f8fa; }
+.ghm a:not(.btn):not(.it):hover { text-decoration: underline; }
+.ghm .btn:hover { background: #eff2f5; border-color: #d1d9e0; }
+.ghm .btn.primary:hover { background: #1c8139; }
+.ghm .btn.invisible:hover { background: #818b9826; }
+.unav .it:hover::before { content: ''; position: absolute; inset: 8px 0; border-radius: 6px; background: #818b981a; z-index: -1; }
+.unav .it { z-index: 0; }
+.bar .plates a.pl:hover { filter: brightness(1.18); }
+.bar .home:hover span { text-decoration: underline; }
+.ghf nav a:hover { color: #0969da; text-decoration: underline; }
+/* Index: real search box and tabs */
+.tools2 .input input { flex: 1; min-width: 0; height: 30px; border: 0; outline: 0; padding: 0; background: transparent; font: inherit; color: #1f2328; }
+.tools2 .input input::placeholder { color: #59636e; }
+.tools2 .input:focus-within { border-color: #0969da; box-shadow: inset 0 0 0 1px #0969da; }
+.Box-header .st { cursor: pointer; }
+.Box-header .st:not(.on):hover { color: #1f2328; }
+.Box-row.first { border-top: 0; }
+.Box-row.empty { padding: 32px 16px; text-align: center; color: #59636e; }
+/* phone-only parts (shown by pages-m.css): menu button and its panel; tab wrapper is invisible on a desktop */
+.mbtn, .mmenu { display: none; }
+.unav .tabs { display: contents; }
+.chartbox .mob { display: none; }

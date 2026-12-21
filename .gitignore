@@ -1,1 +1,18 @@
 .DS_Store
+node_modules
+__pycache__/
+*.pyc
+
+# Blender files saved by the render scripts (SAVE=1), test renders, raw frames and screenshots
+*.blend
+*.blend1
+homepage/tests/
+homepage/renders/rot/png/
+homepage/renders/rot/dev/
+games/decipher-tower/3d/shots/
+games/decipher-tower/2d/shots/
+games/decipher-tower/2d/out/*.png
+
+# pages written by the builders (python3 build_site.py makes them; the finished site is in docs/)
+homepage/nav/*.html
+homepage/proto/*.html

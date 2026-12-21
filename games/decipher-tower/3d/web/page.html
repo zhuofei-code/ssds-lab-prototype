@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>SSDS Lab · Decipher Tower · Floor 1</title>
+<style>
+@font-face{font-family:"JB";src:url(__FONT400__) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"JB";src:url(__FONT500__) format("woff2");font-weight:500 700;font-display:block}
+/*CSS*/
+</style>
+</head>
+<body data-stone="off" data-world="loading">
+<header id="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="#E9E6F0" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v4H9zM7.5 7h9v5h-9zM6 12h12v9H6z"/><path d="M11 21v-4h2v4"/></svg>
+    <span class="b1">SSDS Lab</span><span class="sep">·</span><span class="b2" data-s="title"></span>
+    <span class="fl" data-s="floor"></span>
+  </div>
+  <div class="tools">
+    <div id="dots" aria-hidden="true"></div>
+    <button id="nbBtn" class="tbtn" type="button"><span data-s="notebook"></span><i id="nbDot"></i></button>
+    <button id="resetBtn" class="tbtn ghost" type="button" aria-label="Start over">↺</button>
+  </div>
+</header>
+<main id="stage">
+  <div id="scene"></div>
+  <div id="loading" aria-hidden="true"><span data-s="loading"></span></div>
+  <div id="hud">
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="objs" role="group"></div>
+    <button id="hintPill" type="button"></button>
+    <button id="recBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button>
+  </div>
+  <aside id="dock" hidden>
+    <button class="close" id="pClose" type="button">×</button>
+    <section id="panel" aria-live="polite" tabindex="-1"></section>
+  </aside>
+</main>
+<div id="nb" class="modal" hidden><div class="book" id="book" role="dialog" aria-modal="true"></div></div>
+<script id="glb64" type="application/octet-stream">__GLB__</script>
+<script>/*JS*/</script>
+</body>
+</html>
